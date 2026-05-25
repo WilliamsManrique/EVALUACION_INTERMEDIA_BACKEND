@@ -1,0 +1,31 @@
+# docker-compose -f docker-compose-be.yml up -d
+# docker compose -f docker-compose-shawn/docker-compose-be.yml up -d
+# docker-compose -f docker-compose-be.yml down
+version: '3'
+
+services:
+  backend:
+    image: williamsmanrique/springboot-sqlserver:1.0
+    container_name: springboot-sqlserver
+    ports:
+      - "8085:8085"
+    environment:
+      - PORT=8085
+      - SERVER_URL=http://localhost:8085
+      - DATABASE_URL=jdbc:sqlserver://sqlserver:1433;databaseName=aronadb;encrypt=true;trustServerCertificate=true
+      - DATABASE_USERNAME=sa
+      - DATABASE_PASSWORD=Arona@123!
+      - DATABASE_DRIVER=com.microsoft.sqlserver.jdbc.SQLServerDriver
+    networks:
+      - my-network
+      
+
+networks:
+  my-network:
+    external: true
+
+# CREAR UNA RED EN ESTE COMPOSE PARA QUE SEA COMPARTIDA
+#networks:
+#  my-network:
+#    name: my-network   # red compartida, visible desde ambos compose
+#    driver: bridge
